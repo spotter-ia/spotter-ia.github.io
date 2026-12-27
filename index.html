@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spotter IA: un ingeniero de pista que te habla mientras corres</title>
+<meta name="description" content="Spotter e ingeniero de pista con IA para SimHub. Avisa de los coches a tu lado, calcula tus paradas y ajusta el coche. Le hablas con un botón del volante y te contesta de viva voz.">
+<meta property="og:title" content="Spotter IA, tu ingeniero de pista">
+<meta property="og:description" content="Le hablas con un botón del volante y te contesta de viva voz. Para SimHub, en Windows.">
+<meta property="og:image" content="https://spotter-ia.github.io/img/compartir.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120d1c">
+<link rel="canonical" href="https://spotter-ia.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%23e2581a'/><circle cx='16' cy='16' r='9' fill='%23ffb000'/><circle cx='14' cy='14' r='4.5' fill='%23ffecbe'/></svg>">
+<link rel="preload" href="fuentes/saira-e700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<div id="cielo" aria-hidden="true"><i class="tarde"></i><i class="noche"></i><i class="alba"></i><canvas id="estrellas"></canvas></div>
+
+<header id="cabecera">
+  <a class="marca" href="#inicio">Spotter IA</a>
+  <nav aria-label="Secciones"><a href="#spotter">Qué hace</a><a href="#juegos">Juegos</a><a href="#dudas">Dudas</a></nav>
+  <a class="boton chico" href="https://github.com/NeuroAIgency/spotter-ia/releases/latest/download/SpotterIA.zip">Descargar</a>
+</header>
+
+<main id="contenido">
+<section id="inicio" data-frase="gasolina">
+  <canvas id="bolaGrande" aria-hidden="true"></canvas>
+  <p id="subtituloGrande" class="subtitulo" aria-live="polite"></p>
+  <div class="pie-inicio">
+    <div class="titular">
+      <h1>El ingeniero que te habla mientras corres</h1>
+      <p>Avisa de los coches a tu lado, calcula tus paradas y ajusta el coche. Le hablas con un botón del volante y te contesta de viva voz. Vive dentro de SimHub.</p>
+      <p class="acciones"><a class="boton" href="https://github.com/NeuroAIgency/spotter-ia/releases/latest/download/SpotterIA.zip">Descargar para Windows</a><a class="enlace" href="#instalar">Cómo se instala</a></p>
+    </div>
+    <div class="preguntas" role="group" aria-label="Pregúntale algo">
+      <p>Pregúntale algo. Suena con su voz.</p>
+      <button data-di="gasolina">¿Llego con esta gasolina?</button>
+      <button data-di="detras">¿A quién tengo detrás?</button>
+      <button data-di="coche">El coche no me entra en las lentas</button>
+      <button data-di="puesto">Si paro ahora, ¿en qué puesto salgo?</button>
+    </div>
+  </div>
+</section>
+
+<section id="spotter" class="bloque" data-frase="spotter">
+  <div class="texto">
+    <h2>Ve lo que tú no ves</h2>
+    <p>Los avisos del spotter salen al instante, sin pasar por la IA. Si el coche sigue a tu lado, te lo recuerda. Y mientras habla él, el ingeniero baja la voz.</p>
+    <p class="pista-uso">Arrastra el coche rival por la pista, o prueba una bandera.</p>
+    <div class="banderas" role="group" aria-label="Banderas">
+      <button data-bandera="amarilla">Amarilla</button><button data-bandera="azul">Azul</button><button data-bandera="negra">Negra</button><button data-bandera="reparar">Reparación</button>
+    </div>
+    <p class="detalle">También te avisa si te queda gasolina para dos vueltas, si vas rápido en boxes o si te has dejado puesto el limitador.</p>
+  </div>
+  <div class="demo"><canvas id="pista" tabindex="0" role="application" aria-label="Pista vista desde arriba. Usa las flechas para mover el coche rival."></canvas><p id="aviso" class="aviso" aria-live="polite">Libre</p></div>
+</section>
+
+<section id="ingeniero" class="bloque ancho" data-frase="paco">
+  <div class="texto">
+    <h2>El mismo dato, cinco maneras de decírtelo</h2>
+    <p>Vas cuarto y toca parar en la vuelta 12. Elige quién te lo cuenta, o escribe tú su personalidad.</p>
+  </div>
+  <div class="personajes">
+    <button data-di="paco"><b>Paco</b><span>El colega de Cádiz. Fue mecánico de karts y se viene arriba contigo.</span></button>
+    <button data-di="alvaro"><b>Álvaro</b><span>Quince años en muros de Fórmula. Tranquilo y preciso.</span></button>
+    <button data-di="nico"><b>Nico</b><span>Fue piloto y ahora entrena. Celebra cada puesto como un título.</span></button>
+    <button data-di="eusebio"><b>Eusebio</b><span>Mecánico jubilado de 78 años. Gruñe, pero te aprecia.</span></button>
+    <button data-di="ramiro"><b>Ramiro</b><span>El jefe del equipo. Sarcástico, exigente y pendiente del dinero.</span></button>
+  </div>
+  <ul class="notas">
+    <li>16 voces de serie. También puede hablar con la tuya: lees un texto de medio minuto y la copia en tu PC.</li>
+    <li>Comenta adelantamientos, golpes y paradas por su cuenta. Tú decides cuánto: nada, poco, normal o mucho.</li>
+    <li>Se acuerda de lo que le cuentas y de tus récords, y lo usa la próxima vez.</li>
+  </ul>
+</section>
+
+<section id="estrategia" class="bloque" data-frase="estrategia">
+  <div class="texto">
+    <h2>La estrategia, ya calculada</h2>
+    <p>Sigue tu consumo y el desgaste de las gomas vuelta a vuelta. Te dice cuándo parar, cuánto cargar y en qué puesto saldrías.</p>
+    <p>Cambia la parada hablando: «sin gomas y cárgame 22 litros». En Assetto Corsa, iRacing y Le Mans Ultimate la deja puesta en el juego.</p>
+  </div>
+  <div class="demo panel">
+    <label for="litros">Sales a una carrera de 20 vueltas con <output id="litrosValor">40</output> litros</label>
+    <input type="range" id="litros" min="12" max="70" value="40">
+    <p id="planTitulo" class="plan"></p><p id="planTexto"></p>
+    <ol id="vueltas" aria-hidden="true"></ol>
+    <p class="leyenda"><i class="v-ventana"></i>Puedes parar <i class="v-parada"></i>Mejor vuelta para hacerlo</p>
+  </div>
+</section>
+
+<section id="coche" class="bloque" data-frase="practica">
+  <div class="texto">
+    <h2>Un reglaje que sabe por qué</h2>
+    <p>Mide en tus vueltas si el coche se va de morro o de atrás, en cada fase y en cada tipo de curva. Los cambios los calculan reglas de ingeniería de pista: pasos pequeños, y solo lo que falla.</p>
+    <p>En Assetto Corsa puede ponerlos él. En práctica, además, te corrige al salir de cada curva.</p>
+    <p class="pista-uso">Pulsa una casilla para decirle qué notas.</p>
+  </div>
+  <div class="demo panel">
+    <table id="matriz"><thead><tr><th scope="col">Curvas</th><th scope="col">Entrada</th><th scope="col">Medio</th><th scope="col">Salida</th></tr></thead><tbody></tbody></table>
+    <div id="cambios" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="meta" class="bloque ancho" data-frase="meta">
+  <div class="texto">
+    <h2>Cruzas la meta y te cuenta la carrera</h2>
+    <p>Qué ha ido bien, qué te ha costado más y en qué trabajar. Todas tus sesiones quedan guardadas vuelta a vuelta, y las puedes sacar a Excel.</p>
+    <p>Con ellas te pone nota en ritmo, consistencia, frenada, neumáticos, defensa y adelantamientos. Si le faltan datos, lo dice.</p>
+  </div>
+  <div class="demo panel dos"><div id="radar"></div><div id="tiempos"></div><p class="leyenda">Sesión de ejemplo</p></div>
+</section>
+
+<section id="simhub" class="bloque ancho" data-frase="simhub">
+  <div class="texto">
+    <h2>Encaja en tu SimHub</h2>
+    <p>Se abre con él, en su propio menú. Asigna 26 acciones a los botones y ruletas del volante, y pon sus datos en tus paneles: en Dash Studio salen 46 piezas ya hechas que mueves y coloreas como cualquier otra.</p>
+  </div>
+  <div class="piezas" aria-hidden="true">
+    <div class="pieza"><small>Vuelta de parada</small><b data-cuenta="12">12</b></div>
+    <div class="pieza"><small>Litros a repostar</small><b data-cuenta="32">32</b></div>
+    <div class="pieza"><small>Puesto con gomas</small><b data-cuenta="6">6</b></div>
+    <div class="pieza"><small>Puesto sin gomas</small><b data-cuenta="4">4</b></div>
+    <div class="pieza larga"><small>Plan del ingeniero</small><span>Paramos al final de la vuelta 12. Repostamos 32. Gomas: no hace falta cambiarlas.</span></div>
+    <div class="pieza larga"><small>Entrenador</small><span>Curva 5: frenas 12 metros antes.</span></div>
+    <div class="pieza nota"><small>Ritmo</small><b data-cuenta="92">92</b><i style="--n:.92"></i></div>
+    <div class="pieza nota"><small>Consistencia</small><b data-cuenta="84">84</b><i style="--n:.84"></i></div>
+    <div class="pieza tecla">Hablar</div><div class="pieza tecla">Gasolina</div><div class="pieza tecla">Parada sin gomas</div><div class="pieza tecla">Repetir</div>
+  </div>
+</section>
+
+<section id="juegos" class="bloque ancho" data-frase="puesto">
+  <div class="texto"><h2>Qué hace en cada juego</h2><p>El spotter, el ingeniero, la estrategia y tu historial funcionan en los cinco. Esto es lo que cambia, según lo que deje hacer cada uno.</p></div>
+  <div class="tabla"><table>
+    <thead><tr><th scope="col">Juego</th><th scope="col">Poner la parada</th><th scope="col">Poner el reglaje</th><th scope="col">Informar de daños</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Assetto Corsa</th><td class="si">Lo hace él</td><td class="si">Lo hace él</td><td class="si">Sí</td></tr>
+      <tr><th scope="row">iRacing</th><td class="si">Lo hace él</td><td>Te dice qué tocar</td><td class="no">El juego no lo da</td></tr>
+      <tr><th scope="row">Le Mans Ultimate</th><td class="si">Lo hace él</td><td>Te dice qué tocar</td><td class="no">Es probable que no</td></tr>
+      <tr><th scope="row">Automobilista 2</th><td>Te la dice</td><td>Te dice qué tocar</td><td class="si">Sí</td></tr>
+      <tr><th scope="row">RaceRoom</th><td>Te la dice</td><td>Te dice qué tocar</td><td class="si">Sí</td></tr>
+    </tbody></table></div>
+  <p class="detalle">En Assetto Corsa hace falta Custom Shaders Patch para que ponga la parada y el reglaje.</p>
+</section>
+
+<section id="dudas" class="bloque ancho" data-frase="instalar">
+  <div class="texto"><h2>Antes de instalarlo</h2></div>
+  <div class="dudas">
+    <details open><summary>¿Cuánto cuesta?</summary><p>El programa es gratis. El ingeniero piensa con ChatGPT a través de Codex, así que necesitas un plan que lo incluya. No hay que pagar aparte por uso, pero cuenta para los límites de tu plan.</p></details>
+    <details><summary>¿Y si ChatGPT falla en mitad de la carrera?</summary><p>Te dice por qué y sigue dándote gasolina, gomas, rivales y plan. Eso lo calcula el programa, igual que todos los avisos del spotter.</p></details>
+    <details><summary>¿Qué sale de mi PC?</summary><p>Tu pregunta y los datos de la sesión, que van a ChatGPT con tu cuenta, con un resumen de tu perfil. Tu voz se convierte en texto en tu PC, y tus voces copiadas y tu historial completo no salen de él.</p></details>
+    <details><summary>¿Me va a quitar rendimiento?</summary><p>La pantalla está hecha para gastar poco con el juego delante, y las animaciones se pueden apagar. Reconocer tu voz y hablar sí usan el procesador unos segundos. Si notas algo, cuéntalo.</p></details>
+    <details><summary>¿Tengo que estar pendiente de las versiones?</summary><p>No. Baja las nuevas cuando no estás en pista y las instala al abrir SimHub. Si una no arranca, vuelve sola a la anterior.</p></details>
+    <details><summary>¿Está terminado?</summary><p>Está en pruebas y sigue cambiando. Si algo falla, la pestaña Revisión te dice qué es y guarda un informe para enviarlo.</p></details>
+  </div>
+</section>
+
+<section id="instalar" data-frase="instalar">
+  <div class="salida">
+    <h2>Nos vemos en pista</h2>
+    <ol>
+      <li><b>Extrae el ZIP.</b> Botón derecho, «Extraer todo».</li>
+      <li><b>Cierra SimHub y abre INSTALAR.bat.</b> La primera vez tarda de 10 a 20 minutos, casi todo descargas.</li>
+      <li><b>Abre SimHub, sal a pista y háblale.</b> Asigna un botón del volante y mantenlo pulsado.</li>
+    </ol>
+    <p class="acciones"><a class="boton grande" href="https://github.com/NeuroAIgency/spotter-ia/releases/latest/download/SpotterIA.zip">Descargar Spotter IA</a><span id="version">Última versión, siempre</span></p>
+    <p class="detalle">Necesitas Windows 10 u 11, SimHub, un micrófono y un plan de ChatGPT que incluya Codex.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Spotter IA. El código está en <a href="https://github.com/NeuroAIgency/spotter-ia">GitHub</a>.</p>
+  <p>Proyecto independiente, sin relación con SimHub, OpenAI ni los estudios de los juegos. Sus nombres son marcas de sus dueños.</p>
+</footer>
+
+<div id="radio" hidden><canvas id="bolaChica" aria-hidden="true"></canvas><p id="subtituloChico" class="subtitulo"></p><button id="escuchar" class="boton chico claro">Escuchar</button></div>
+<div id="ladoIzq" class="lado" aria-hidden="true"></div><div id="ladoDer" class="lado" aria-hidden="true"></div><div id="marco" aria-hidden="true"></div>
+<script src="bola.js"></script>
+<script src="pagina.js"></script>
+</body>
+</html>
