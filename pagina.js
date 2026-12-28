@@ -142,6 +142,35 @@ fetch("reglajes.json").then(r => r.json()).then(R => {
   poner(botones[2], "sobrevira");
 }).catch(() => { $("cambios").textContent = "No he podido cargar el ejemplo."; });
 
+/* ---------- rally: el tramo ---------- */
+(function tramoDeRally() {
+  const LARGO = 12.8, A = 640, H = 200, V = "http://www.w3.org/2000/svg", CAMINO = "M24 168C70 168 78 120 118 122S168 176 210 158 226 74 276 66 330 128 372 118 392 40 446 34 482 96 526 92 566 44 616 40";
+  // Dónde gana y dónde pierde respecto a su mejor pasada: kilómetro y segundos acumulados.
+  const DIF = [[0, 0], [2.4, -.5], [4.1, -.9], [6.4, -1.2], [8, -1.4], [8.9, -.6], [10.6, -.9], [12.8, -1.7]];
+  const DICE = [[0, "Sierra Alta, doce coma ocho kilómetros. Tu mejor tiempo es siete minutos y cuarenta y un segundos."], [3.2, "Un cuarto de tramo. Siete décimas por delante de tu mejor tiempo."], [6.4, "Mitad del tramo. Vas un segundo y dos décimas por delante de tu mejor tiempo."], [8.9, "En el kilómetro ocho coma cuatro se te han ido ocho décimas. Sigues por delante."], [11.8, "Último kilómetro."], [12.8, "Meta. Le quitas un segundo y siete décimas a tu mejor pasada."]];
+  const coma = (x, n = 1) => x.toFixed(n).replace(".", ","), s = svg("svg", {viewBox: `0 0 ${A} ${H}`, role: "img", "aria-label": "Mapa de un tramo de rally de 12,8 kilómetros"}), trazo = mas => { const p = svg("path", {d: CAMINO, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round", ...mas}); s.append(p); return p; };
+  trazo({stroke: "rgba(246,241,234,.2)", "stroke-width": 15}); const base = trazo({stroke: "#151825", "stroke-width": 11}), hecho = trazo({stroke: "#ffb000", "stroke-width": 5}), n = base.getTotalLength ? (() => { document.body.append(s); const l = base.getTotalLength(); s.remove(); return l; })() : 900;
+  [["Salida", 0, 24], ["Mitad", .5, 0], ["Meta", 1, 0]].forEach(([t, k]) => { const p = base.getPointAtLength(n * k), e = svg("text", {x: p.x, y: k === 1 ? p.y - 20 : p.y + 30, "text-anchor": k === 0 ? "start" : k === 1 ? "end" : "middle"}); e.textContent = t; s.append(e); });
+  const coche = svg("circle", {r: 9, fill: "#ffb000", stroke: "#0d0f17", "stroke-width": 4}); s.append(coche); $("tramoMapa").append(s); hecho.setAttribute("stroke-dasharray", n);
+  function poner(k) {
+    const km = LARGO * k, p = base.getPointAtLength(n * k), i = Math.max(1, DIF.findIndex(d => d[0] >= km)), [a, b] = [DIF[i - 1], DIF[i]], d = a[1] + (b[1] - a[1]) * (km - a[0]) / (b[0] - a[0]), e = $("tramoDif");
+    hecho.setAttribute("stroke-dashoffset", n * (1 - k)); coche.setAttribute("cx", p.x); coche.setAttribute("cy", p.y); $("tramoKm").textContent = coma(km); e.textContent = k ? (d < 0 ? "−" : "+") + coma(Math.abs(d)) + " s" : "–"; e.className = k ? d < 0 ? "gana" : "pierde" : "";
+    const t = `«${DICE.filter(x => x[0] <= km + .001).at(-1)[1]}»`, q = $("tramoDice"); if (q.textContent !== t) { q.textContent = t; animar(q, [{opacity: 0, transform: "translateY(6px)"}, {opacity: 1, transform: "none"}], 260); }
+    $("tramoMando").setAttribute("aria-valuetext", `Kilómetro ${coma(km)}`);
+  }
+  let solo = true; $("tramoMando").oninput = e => { solo = false; poner(e.target.value / 1000); }; poner(0);
+  // La primera vez lo recorre solo hasta la mitad, y enseña que se puede mover.
+  alVer($("tramoMapa"), () => { const fin = .5; if (calma.matches) { $("tramoMando").value = fin * 1000; return poner(fin); } const t0 = performance.now(); (function va(t) { if (!solo) return; const x = limite((t - t0) / 3600, 0, 1), k = fin * (x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2); $("tramoMando").value = k * 1000; poner(k); if (x < 1) requestAnimationFrame(va); })(t0); }, .6);
+})();
+
+/* ---------- skins ---------- */
+(function disenos() {
+  const L = [["Oficial", "#141a22", "#ffb000"], ["Ámbar", "#ffb000", "#141a22"], ["Clásica", "#efe9da", "#1f4f9a"], ["Noche", "#142a52", "#18c9c4"], ["Fábrica", "#f4f4f2", "#1b2230"], ["Prototipo", "#f4f4f2", "#111"], ["Resistencia", "#d5202c", "#f4f4f2"]], foto = $("skinFoto"), caja = document.querySelector(".disenos"), ruta = n => `img/skin-${n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")}.webp`;
+  L.forEach(([n, a, b], i) => { const x = crea("button"), c = crea("i"); x.type = "button"; c.style.cssText = `--a:${a};--b:${b}`; x.append(c, n); x.setAttribute("aria-pressed", String(!i));
+    x.onclick = async () => { todos("button", caja).forEach(o => o.setAttribute("aria-pressed", String(o === x))); const nueva = new Image(); nueva.src = ruta(n); try { await nueva.decode(); } catch { return; } if (x.getAttribute("aria-pressed") !== "true") return; foto.src = nueva.src; foto.alt = `Coche de carreras con el diseño ${n} de Spotter IA`; animar(foto, [{opacity: .25}, {opacity: 1}], 320); };
+    caja.append(x); });
+})();
+
 /* ---------- meta: radar y vueltas ---------- */
 (function graficas() {
   const F = [["Ritmo", 92], ["Consistencia", 84], ["Frenada", 71], ["Neumáticos", 78], ["Defensa", 57], ["Adelantam.", 66]], R = 92, s = svg("svg", {viewBox: "-165 -122 330 244", role: "img", "aria-label": "Notas: " + F.map(f => f.join(" ")).join(", ")}), punto = (i, r) => [Math.cos(-Math.PI / 2 + i * Math.PI / 3) * r, Math.sin(-Math.PI / 2 + i * Math.PI / 3) * r], poli = f => F.map((x, i) => punto(i, f(x)).map(n => n.toFixed(1)).join(",")).join(" ");

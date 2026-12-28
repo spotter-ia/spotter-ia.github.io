@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spotter IA: un ingeniero de pista que te habla mientras corres</title>
-<meta name="description" content="Spotter e ingeniero de pista con IA para SimHub. Avisa de los coches a tu lado, calcula tus paradas y ajusta el coche. Le hablas con un botón del volante y te contesta de viva voz.">
+<meta name="description" content="Spotter e ingeniero de pista con IA para SimHub, en circuito y en rally. Avisa de los coches a tu lado, calcula tus paradas y ajusta el coche. Le hablas con un botón del volante y te contesta de viva voz, en seis idiomas.">
 <meta property="og:title" content="Spotter IA, tu ingeniero de pista">
 <meta property="og:description" content="Le hablas con un botón del volante y te contesta de viva voz. Para SimHub, en Windows.">
 <meta property="og:image" content="https://spotter-ia.github.io/img/compartir.png">
@@ -13,17 +13,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#120d1c">
 <link rel="canonical" href="https://spotter-ia.github.io/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='%23e2581a'/><circle cx='16' cy='16' r='9' fill='%23ffb000'/><circle cx='14' cy='14' r='4.5' fill='%23ffecbe'/></svg>">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/saira-e700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
+<svg hidden><symbol id="discord" viewBox="0 0 24 24"><path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></symbol></svg>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <div id="cielo" aria-hidden="true"><i class="tarde"></i><i class="noche"></i><i class="alba"></i><canvas id="estrellas"></canvas></div>
 
 <header id="cabecera">
-  <a class="marca" href="#inicio">Spotter IA</a>
-  <nav aria-label="Secciones"><a href="#spotter">Qué hace</a><a href="#juegos">Juegos</a><a href="#dudas">Dudas</a></nav>
+  <a class="marca" href="#inicio"><img src="img/logo.svg" alt="Spotter IA" width="189" height="26"></a>
+  <nav aria-label="Secciones"><a href="#spotter">Qué hace</a><a href="#rally">Rally</a><a href="#skins">Skins</a><a href="#juegos">Juegos</a><a href="#dudas">Dudas</a></nav>
+  <a class="boton chico claro discord" href="https://discord.gg/3FSNsQ8wyy" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#discord"/></svg><span>Discord</span></a>
   <a class="boton chico" data-bajar href="https://github.com/NeuroAIgency/spotter-ia/releases/latest/download/SpotterIA.zip">Descargar</a>
 </header>
 
@@ -76,6 +78,7 @@
     <li>16 voces de serie. También puede hablar con la tuya: lees un texto de medio minuto y la copia en tu PC.</li>
     <li>Comenta adelantamientos, golpes y paradas por su cuenta. Tú decides cuánto: nada, poco, normal o mucho.</li>
     <li>Se acuerda de lo que le cuentas y de tus récords, y lo usa la próxima vez.</li>
+    <li>Habla y entiende seis idiomas: español, inglés, portugués, francés, italiano y alemán. Se cambia arriba, junto al volumen.</li>
   </ul>
 </section>
 
@@ -107,11 +110,39 @@
   </div>
 </section>
 
+<section id="rally" class="bloque" data-frase="rally">
+  <div class="texto">
+    <h2>En rally, de la salida a la meta</h2>
+    <p>Detecta el tramo solo. Te dice cuántos kilómetros llevas, cuánto le sacas a tu mejor pasada y en qué kilómetro se te va el tiempo.</p>
+    <p>Funciona con EA WRC, Dirt Rally y Dirt Rally 2.0, Dirt 4, WRC Generations, Richard Burns Rally y gRally.</p>
+    <p class="pista-uso">Arrastra el mando para recorrer el tramo.</p>
+    <p class="detalle">No canta las notas del copiloto: eso lo sigue haciendo tu juego.</p>
+  </div>
+  <div class="demo panel">
+    <div class="tramo-datos"><p><small>Kilómetro</small><b id="tramoKm">0,0</b><span>de 12,8</span></p><p><small>Tu mejor pasada</small><b id="tramoDif">–</b></p></div>
+    <div id="tramoMapa"></div>
+    <input type="range" id="tramoMando" min="0" max="1000" value="0" aria-label="Posición en el tramo">
+    <p id="tramoDice" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="skins" class="bloque" data-frase="skins">
+  <div class="texto">
+    <h2>Tu equipo, pintado en tu coche</h2>
+    <p>Pon nombre, dorsal, colores, dibujos y tus propios logos, y míralo en 3D sobre el coche que elijas. Un botón y la skin aparece en Assetto Corsa.</p>
+    <p>Puedes crearla en todos tus coches de una vez, o dejar que pinte solo cada coche con el que salgas a pista.</p>
+    <p class="pista-uso">Elige uno de los diseños que ya vienen hechos.</p>
+    <div class="disenos" role="group" aria-label="Diseños"></div>
+    <p class="detalle">Solo para Assetto Corsa. Es de lo más nuevo: si algún coche se resiste, cuéntanoslo.</p>
+  </div>
+  <figure class="demo escaparate"><img id="skinFoto" src="img/skin-oficial.webp" width="1280" height="622" loading="lazy" alt="Coche de carreras con el diseño Oficial de Spotter IA"><figcaption>Hecho con el editor del programa. Modelo: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, de Eric Chadwick y DGG, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>, con otra pintura.</figcaption></figure>
+</section>
+
 <section id="meta" class="bloque ancho" data-frase="meta">
   <div class="texto">
     <h2>Cruzas la meta y te cuenta la carrera</h2>
     <p>Qué ha ido bien, qué te ha costado más y en qué trabajar. Todas tus sesiones quedan guardadas vuelta a vuelta, y las puedes sacar a Excel.</p>
-    <p>Con ellas te pone nota en ritmo, consistencia, frenada, neumáticos, defensa y adelantamientos. Si le faltan datos, lo dice.</p>
+    <p>No hay que esperar a la meta para verte: con cada vuelta se actualizan tus tiempos y tus notas de ritmo, consistencia, frenada y neumáticos, y con cada duelo, las de defensa y adelantamientos. Si le faltan datos, lo dice.</p>
   </div>
   <div class="demo panel dos"><div id="radar"></div><div id="tiempos"></div><p class="leyenda">Sesión de ejemplo</p></div>
 </section>
@@ -135,7 +166,7 @@
 </section>
 
 <section id="juegos" class="bloque ancho" data-frase="puesto">
-  <div class="texto"><h2>Qué hace en cada juego</h2><p>El spotter, el ingeniero, la estrategia y tu historial funcionan en los cinco. Esto es lo que cambia, según lo que deje hacer cada uno.</p></div>
+  <div class="texto"><h2>Qué hace en cada juego</h2><p>El spotter, el ingeniero, la estrategia y tu historial funcionan en estos cinco. Esto es lo que cambia, según lo que deje hacer cada uno.</p></div>
   <div class="tabla"><table>
     <thead><tr><th scope="col">Juego</th><th scope="col">Poner la parada</th><th scope="col">Poner el reglaje</th><th scope="col">Informar de daños</th></tr></thead>
     <tbody>
@@ -145,7 +176,7 @@
       <tr><th scope="row">Automobilista 2</th><td>Te la dice</td><td>Te dice qué tocar</td><td class="si">Sí</td></tr>
       <tr><th scope="row">RaceRoom</th><td>Te la dice</td><td>Te dice qué tocar</td><td class="si">Sí</td></tr>
     </tbody></table></div>
-  <p class="detalle">En Assetto Corsa hace falta Custom Shaders Patch para que ponga la parada y el reglaje.</p>
+  <p class="detalle">En Assetto Corsa hace falta Custom Shaders Patch para que ponga la parada y el reglaje. ¿Corres rally? <a href="#rally">Mira qué hace en los tramos</a>.</p>
 </section>
 
 <section id="dudas" class="bloque ancho" data-frase="instalar">
@@ -153,10 +184,11 @@
   <div class="dudas">
     <details open><summary>¿Cuánto cuesta?</summary><p>El programa es gratis. El ingeniero piensa con tu cuenta de ChatGPT, y <b>vale la gratuita</b>: en nuestras pruebas da para unas 3.000 consultas al mes. Es una cifra aproximada y OpenAI puede cambiar el límite. Los avisos del spotter no gastan consultas.</p></details>
     <details><summary>¿Y si ChatGPT falla en mitad de la carrera?</summary><p>Te dice por qué y sigue dándote gasolina, gomas, rivales y plan. Eso lo calcula el programa, igual que todos los avisos del spotter.</p></details>
-    <details><summary>¿Qué sale de mi PC?</summary><p>Tu pregunta y los datos de la sesión, que van a ChatGPT con tu cuenta, con un resumen de tu perfil. Tu voz se convierte en texto en tu PC, y tus voces copiadas y tu historial completo no salen de él.</p></details>
+    <details><summary>¿Qué sale de mi PC?</summary><p>Tu pregunta y los datos de la sesión, que van a ChatGPT con tu cuenta, con un resumen de tu perfil. Tu voz se convierte en texto en tu PC, y tus voces copiadas y tu historial completo no salen de él. Si nos mandas un aviso desde la pestaña Revisión, llega lo que escribas y, si dejas la casilla marcada, un informe técnico.</p></details>
     <details><summary>¿Me va a quitar rendimiento?</summary><p>La pantalla está hecha para gastar poco con el juego delante, y las animaciones se pueden apagar. Reconocer tu voz y hablar sí usan el procesador unos segundos. Si notas algo, cuéntalo.</p></details>
     <details><summary>¿Tengo que estar pendiente de las versiones?</summary><p>No. Baja las nuevas cuando no estás en pista y las instala al abrir SimHub. Si una no arranca, vuelve sola a la anterior.</p></details>
-    <details><summary>¿Está terminado?</summary><p>Está en pruebas y sigue cambiando. Si algo falla, la pestaña Revisión te dice qué es y guarda un informe para enviarlo.</p></details>
+    <details><summary>¿Está terminado?</summary><p>Está en beta y sigue cambiando. Si algo falla, la pestaña Revisión te dice qué es y desde ahí nos lo puedes contar. También estamos en <a href="https://discord.gg/3FSNsQ8wyy" target="_blank" rel="noopener">Discord</a>.</p></details>
+    <details><summary>¿Dónde pido ayuda o busco con quién correr?</summary><p>En <a href="https://discord.gg/3FSNsQ8wyy" target="_blank" rel="noopener">nuestro Discord</a>: hay sitio para dudas de instalación, fallos e ideas, y también para reglajes, skins y quedadas, juegues a lo que juegues.</p></details>
   </div>
 </section>
 
@@ -169,13 +201,14 @@
       <li><b>Abre SimHub, sal a pista y háblale.</b> Asigna un botón del volante y mantenlo pulsado.</li>
     </ol>
     <p class="acciones"><a class="boton grande" data-bajar href="https://github.com/NeuroAIgency/spotter-ia/releases/latest/download/SpotterIA.zip">Descargar Spotter IA</a><a class="enlace" data-guia href="#guia">Verlo paso a paso, con dibujos</a><span id="version">Última versión, siempre</span></p>
+    <p class="acciones"><a class="boton claro discord" href="https://discord.gg/3FSNsQ8wyy" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#discord"/></svg><span>Entrar en el Discord</span></a><span class="detalle sin">Ayuda, novedades y gente con quien correr.</span></p>
     <p class="detalle">Necesitas Windows 10 u 11, SimHub, un micrófono y una cuenta de ChatGPT. Vale la gratuita.</p>
   </div>
 </section>
 </main>
 
 <footer>
-  <p>Spotter IA. El código está en <a href="https://github.com/NeuroAIgency/spotter-ia">GitHub</a>.</p>
+  <p>Spotter IA. El código está en <a href="https://github.com/NeuroAIgency/spotter-ia">GitHub</a> y la gente, en <a href="https://discord.gg/3FSNsQ8wyy" target="_blank" rel="noopener">Discord</a>.</p>
   <p>Proyecto independiente, sin relación con SimHub, OpenAI ni los estudios de los juegos. Sus nombres son marcas de sus dueños.</p>
 </footer>
 
@@ -224,7 +257,7 @@
 
       <section class="hoja" data-paso="Dejar que trabaje">
         <div><h3>Déjalo trabajar</h3>
-        <p>Se abre una ventana negra que hace seis pasos sola. <b>No la cierres aunque parezca parada</b>: hay descargas grandes. Solo te necesita si pasa algo de esto:</p>
+        <p>Se abre una ventana negra que hace seis pasos sola. <b>No la cierres</b>: mientras el coche corra o los números avancen, está trabajando, aunque un paso tarde varios minutos. Solo te necesita si pasa algo de esto:</p>
         <ul class="lista">
           <li><b>Se abre el navegador.</b> Entra con tu cuenta de ChatGPT y vuelve.</li>
           <li><b>Windows pide permiso.</b> Acepta: es para copiar el plugin en SimHub o un componente de Microsoft.</li>
@@ -259,7 +292,9 @@
         <div><h3>Si algo falla</h3>
         <div class="fallos">
           <details open><summary>«Faltan archivos»</summary><p>Lo has abierto desde dentro del ZIP. Extráelo primero y abre INSTALAR.bat en la carpeta nueva.</p></details>
-          <details><summary>«Ha fallado el paso...»</summary><p>Casi siempre es la conexión. Abre INSTALAR.bat otra vez: lo que ya está hecho se lo salta. Si se repite, <a href="https://github.com/NeuroAIgency/spotter-ia/issues/new" target="_blank" rel="noopener">cuéntanoslo en GitHub</a> con una captura de toda la ventana.</p></details>
+          <details><summary>«Ha fallado el paso...»</summary><p>Casi siempre es la conexión. Abre INSTALAR.bat otra vez: lo que ya está hecho se lo salta. Si se repite, <a href="https://discord.gg/3FSNsQ8wyy" target="_blank" rel="noopener">cuéntanoslo en Discord</a> con una captura de toda la ventana.</p></details>
+          <details><summary>El antivirus ha bloqueado algo</summary><p>Puede pasar, porque el programa es pequeño y no está firmado. No hace falta apagar el antivirus: mira en su historial o en la cuarentena, restaura el archivo y permite la carpeta <b>SpotterIA</b>, que está en <code>%LOCALAPPDATA%</code>. Después abre INSTALAR.bat otra vez y sigue por donde iba. Bájalo siempre desde esta web.</p></details>
+          <details><summary>Windows no me deja abrir INSTALAR.bat</summary><p>Si no aparece «Más información», puede ser el Control inteligente de aplicaciones de Windows 11, que no admite excepciones para un solo programa. <a href="https://discord.gg/3FSNsQ8wyy" target="_blank" rel="noopener">Cuéntanoslo en Discord</a> y buscamos otra forma.</p></details>
           <details><summary>«Spotter IA» no sale en SimHub</summary><p>Mira en los ajustes de plugins de SimHub que esté activado y visible en el menú. Si no está, cierra SimHub y abre INSTALAR.bat otra vez.</p></details>
           <details><summary>No me oye, o no lo oigo</summary><p>Pestaña Ingeniero, Sonido: elige el micrófono y la salida, y pulsa Probar.</p></details>
           <details><summary>No contesta</summary><p>La pestaña Revisión dice qué falla: la sesión de ChatGPT, el límite de tu plan o Internet. Desde ahí también nos puedes escribir.</p></details>

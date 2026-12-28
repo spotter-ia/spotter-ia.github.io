@@ -11,8 +11,8 @@
     if (!sin) { animar(hojas[paso], [{opacity: 0, transform: "translateX(14px)"}, {opacity: 1, transform: "none"}], 260); recuerda(paso); } if (hojas[paso].querySelector("#consola")) consola(); else clearTimeout(tecleo);
   }
   function consola() {
-    const c = $("consola"), L = ["Paso 1 de 6: Python", "Paso 2 de 6: componentes de voz", "Paso 3 de 6: voces (unos 400 MB)", "Paso 4 de 6: Codex de OpenAI", "Paso 5 de 6: tu cuenta de ChatGPT", "Paso 6 de 6: plugin de SimHub", "", "INSTALADO"], pinta = n => c.replaceChildren(...L.slice(0, n).flatMap((l, i) => [i === 7 ? crea("b", l) : l, "\n"]));
-    clearTimeout(tecleo); if (calma.matches) return pinta(8); let n = 0; (function otra() { pinta(++n); tecleo = setTimeout(n < 8 ? otra : consola, n < 8 ? 850 : 4200); })();
+    const c = $("consola"), L = ["Paso 1 de 6: Python", "Paso 2 de 6: componentes de voz", "Paso 3 de 6: voces (unos 400 MB)", "Paso 4 de 6: Codex de OpenAI", "Paso 5 de 6: tu cuenta de ChatGPT", "Paso 6 de 6: plugin de SimHub", "", "INSTALADO"], coche = k => { const x = k % 26; return "|" + (".".repeat(26).slice(0, x) + "-=[o]>" + ".".repeat(26)).slice(6, 26) + "| 0" + Math.floor(k / 9) + ":" + String(k * 7 % 60).padStart(2, "0"); }, pinta = (n, k) => c.replaceChildren(...L.slice(0, n).flatMap((l, i) => [i === 7 ? crea("b", l) : l, "\n"]), n && n < 7 && k !== undefined ? coche(k) : "");
+    clearTimeout(tecleo); if (calma.matches) return pinta(8); let k = 0; (function otra() { const n = Math.min(8, 1 + Math.floor(k / 12)); pinta(n, k); k++; tecleo = setTimeout(n < 8 ? otra : consola, n < 8 ? 110 : 4200); })();
   }
   function estado() {
     const e = $("guiaEstado"); e.classList.toggle("aviso-so", !windows);
