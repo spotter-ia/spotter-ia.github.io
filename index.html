@@ -57,7 +57,8 @@
     <div class="banderas" role="group" aria-label="Banderas">
       <button data-bandera="amarilla">Amarilla</button><button data-bandera="azul">Azul</button><button data-bandera="negra">Negra</button><button data-bandera="reparar">Reparación</button>
     </div>
-    <p class="detalle">También te avisa si te queda gasolina para dos vueltas, si vas rápido en boxes o si te has dejado puesto el limitador.</p>
+    <p>Además del aviso de voz, puedes tenerlo encima del juego: los bordes se iluminan por el lado del coche, y arriba sale el color de la bandera. El resto del tiempo no se ve nada.</p>
+    <p class="detalle">Lo enseña SimHub, con el juego en ventana sin bordes. En realidad virtual no se ve. También te avisa si te queda gasolina para dos vueltas, si vas rápido en boxes o si te has dejado puesto el limitador.</p>
   </div>
   <div class="demo"><canvas id="pista" tabindex="0" role="application" aria-label="Pista vista desde arriba. Usa las flechas para mover el coche rival."></canvas><p id="aviso" class="aviso" aria-live="polite">Libre</p></div>
 </section>
@@ -248,7 +249,7 @@
         <div><h3>Cierra SimHub y abre INSTALAR.bat</h3>
         <ol class="orden">
           <li>Si SimHub está abierto, ciérralo del todo: su icono junto al reloj, botón derecho, <b>Salir</b>.</li>
-          <li>En la carpeta nueva, doble clic en <b>INSTALAR.bat</b>.</li>
+          <li>En la carpeta nueva, doble clic en <b>INSTALAR.bat</b>. No lo abras como administrador.</li>
           <li>Si Windows avisa, pulsa <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</li>
         </ol>
         <p class="detalle">Ese aviso sale porque es un programa pequeño y sin firma de pago. El código está <a href="https://github.com/NeuroAIgency/spotter-ia" target="_blank" rel="noopener">a la vista de todos</a>.</p></div>
@@ -296,6 +297,7 @@
           <details><summary>El antivirus ha bloqueado algo</summary><p>Puede pasar, porque el programa es pequeño y no está firmado. No hace falta apagar el antivirus: mira en su historial o en la cuarentena, restaura el archivo y permite la carpeta <b>SpotterIA</b>, que está en <code>%LOCALAPPDATA%</code>. Después abre INSTALAR.bat otra vez y sigue por donde iba. Bájalo siempre desde esta web.</p></details>
           <details><summary>Windows no me deja abrir INSTALAR.bat</summary><p>Si no aparece «Más información», puede ser el Control inteligente de aplicaciones de Windows 11, que no admite excepciones para un solo programa. <a href="https://discord.gg/3FSNsQ8wyy" target="_blank" rel="noopener">Cuéntanoslo en Discord</a> y buscamos otra forma.</p></details>
           <details><summary>«Spotter IA» no sale en SimHub</summary><p>Mira en los ajustes de plugins de SimHub que esté activado y visible en el menú. Si no está, cierra SimHub y abre INSTALAR.bat otra vez.</p></details>
+          <details><summary>El volante o los datos del juego fallan</summary><p>Mira que SimHub <b>no</b> esté abierto como administrador: así no se entiende bien con el programa del volante ni con los juegos. Ciérralo y ábrelo normal. Si se abre siempre así, quítalo en las propiedades de su icono, pestaña Compatibilidad.</p></details>
           <details><summary>No me oye, o no lo oigo</summary><p>Pestaña Ingeniero, Sonido: elige el micrófono y la salida, y pulsa Probar.</p></details>
           <details><summary>No contesta</summary><p>La pestaña Revisión dice qué falla: la sesión de ChatGPT, el límite de tu plan o Internet. Desde ahí también nos puedes escribir.</p></details>
           <details><summary>Quiero quitarlo</summary><p>Los pasos están al final de INSTRUCCIONES.txt, en la carpeta que has extraído.</p></details>
