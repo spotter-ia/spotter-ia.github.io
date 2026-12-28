@@ -24,7 +24,7 @@
 <header id="cabecera">
   <a class="marca" href="#inicio">Spotter IA</a>
   <nav aria-label="Secciones"><a href="#spotter">Qué hace</a><a href="#juegos">Juegos</a><a href="#dudas">Dudas</a></nav>
-  <a class="boton chico" href="https://github.com/NeuroAIgency/spotter-ia/releases/latest/download/SpotterIA.zip">Descargar</a>
+  <a class="boton chico" data-bajar href="https://github.com/NeuroAIgency/spotter-ia/releases/latest/download/SpotterIA.zip">Descargar</a>
 </header>
 
 <main id="contenido">
@@ -35,7 +35,7 @@
     <div class="titular">
       <h1>El ingeniero que te habla mientras corres</h1>
       <p>Avisa de los coches a tu lado, calcula tus paradas y ajusta el coche. Le hablas con un botón del volante y te contesta de viva voz. Vive dentro de SimHub.</p>
-      <p class="acciones"><a class="boton" href="https://github.com/NeuroAIgency/spotter-ia/releases/latest/download/SpotterIA.zip">Descargar para Windows</a><a class="enlace" href="#instalar">Cómo se instala</a></p>
+      <p class="acciones"><a class="boton" data-bajar href="https://github.com/NeuroAIgency/spotter-ia/releases/latest/download/SpotterIA.zip">Descargar para Windows</a><a class="enlace" data-guia href="#guia">Cómo se instala</a></p>
     </div>
     <div class="preguntas" role="group" aria-label="Pregúntale algo">
       <p>Pregúntale algo. Suena con su voz.</p>
@@ -168,7 +168,7 @@
       <li><b>Cierra SimHub y abre INSTALAR.bat.</b> La primera vez tarda de 10 a 20 minutos, casi todo descargas.</li>
       <li><b>Abre SimHub, sal a pista y háblale.</b> Asigna un botón del volante y mantenlo pulsado.</li>
     </ol>
-    <p class="acciones"><a class="boton grande" href="https://github.com/NeuroAIgency/spotter-ia/releases/latest/download/SpotterIA.zip">Descargar Spotter IA</a><span id="version">Última versión, siempre</span></p>
+    <p class="acciones"><a class="boton grande" data-bajar href="https://github.com/NeuroAIgency/spotter-ia/releases/latest/download/SpotterIA.zip">Descargar Spotter IA</a><a class="enlace" data-guia href="#guia">Verlo paso a paso, con dibujos</a><span id="version">Última versión, siempre</span></p>
     <p class="detalle">Necesitas Windows 10 u 11, SimHub, un micrófono y un plan de ChatGPT que incluya Codex.</p>
   </div>
 </section>
@@ -181,7 +181,97 @@
 
 <div id="radio" hidden><canvas id="bolaChica" aria-hidden="true"></canvas><p id="subtituloChico" class="subtitulo"></p><button id="escuchar" class="boton chico claro">Escuchar</button></div>
 <div id="ladoIzq" class="lado" aria-hidden="true"></div><div id="ladoDer" class="lado" aria-hidden="true"></div><div id="marco" aria-hidden="true"></div>
+<dialog id="guia" aria-labelledby="guiaTitulo">
+  <div class="guia-cabeza"><p id="guiaEstado" role="status">Instalar Spotter IA</p><button id="guiaCerrar" class="cerrar" aria-label="Cerrar la guía">Cerrar</button></div>
+  <div class="guia-cuerpo">
+    <ol class="guia-pasos" aria-label="Pasos"></ol>
+    <div class="guia-hojas" tabindex="-1">
+
+      <section class="hoja" data-paso="Antes de empezar">
+        <div><h3>Ten esto a mano</h3>
+        <ul class="lista">
+          <li><b>Un PC con Windows 10 u 11</b> y unos 3 GB libres.</li>
+          <li><b>SimHub instalado.</b> Es gratis. Si no lo tienes, <a href="https://www.simhubdash.com/download-2/" target="_blank" rel="noopener">bájalo de su web</a> e instálalo primero.</li>
+          <li><b>Una cuenta de ChatGPT</b> con un plan que incluya Codex. No hay que crear claves ni pagar nada aparte.</li>
+          <li><b>Un micrófono.</b> Vale el de los cascos.</li>
+        </ul>
+        <p class="detalle">En total son de 10 a 20 minutos la primera vez, casi todo esperar a que descargue. Después se actualiza solo.</p></div>
+        <figure class="dibujo"><div class="reparto"><p><b>2 min</b>haciendo clic</p><p><b>10 a 20 min</b>esperando</p><i></i></div></figure>
+      </section>
+
+      <section class="hoja" data-paso="Extraer el ZIP">
+        <div><h3>Extrae el ZIP</h3>
+        <ol class="orden">
+          <li>Abre la carpeta <b>Descargas</b> y busca <b>SpotterIA.zip</b>.</li>
+          <li>Botón derecho encima y <b>Extraer todo</b>.</li>
+          <li>Pulsa <b>Extraer</b>. Se abre una carpeta nueva.</li>
+        </ol>
+        <p class="ojo"><b>No lo abras desde dentro del ZIP.</b> Es el fallo más común: parece que funciona, pero le faltan archivos.</p>
+        <p class="detalle">¿No se ha descargado? <a data-directo href="https://github.com/NeuroAIgency/spotter-ia/releases/latest/download/SpotterIA.zip">Pulsa aquí</a>. Si el navegador dice que no se descarga a menudo, elige «Conservar».</p></div>
+        <figure class="dibujo" aria-label="Menú del botón derecho sobre SpotterIA.zip, con Extraer todo marcado"><div class="ventana"><p class="barra">Descargas</p><div class="archivo"><i class="zip"></i>SpotterIA.zip</div><ul class="menu"><li>Abrir</li><li class="aqui">Extraer todo...</li><li>Copiar</li><li>Propiedades</li></ul></div></figure>
+      </section>
+
+      <section class="hoja" data-paso="Abrir el instalador">
+        <div><h3>Cierra SimHub y abre INSTALAR.bat</h3>
+        <ol class="orden">
+          <li>Si SimHub está abierto, ciérralo del todo: su icono junto al reloj, botón derecho, <b>Salir</b>.</li>
+          <li>En la carpeta nueva, doble clic en <b>INSTALAR.bat</b>.</li>
+          <li>Si Windows avisa, pulsa <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</li>
+        </ol>
+        <p class="detalle">Ese aviso sale porque es un programa pequeño y sin firma de pago. El código está <a href="https://github.com/NeuroAIgency/spotter-ia" target="_blank" rel="noopener">a la vista de todos</a>.</p></div>
+        <figure class="dibujo" aria-label="Aviso de Windows, con Más información y después Ejecutar de todas formas"><div class="ventana aviso-win"><p class="grande-win">Windows protegió su PC</p><p>Microsoft Defender SmartScreen evitó que se iniciara una aplicación no reconocida.</p><p class="mas"><span class="aqui">Más información</span></p><p class="botones-win"><span class="aqui dos">Ejecutar de todas formas</span><span>No ejecutar</span></p></div></figure>
+      </section>
+
+      <section class="hoja" data-paso="Dejar que trabaje">
+        <div><h3>Déjalo trabajar</h3>
+        <p>Se abre una ventana negra que hace seis pasos sola. <b>No la cierres aunque parezca parada</b>: hay descargas grandes. Solo te necesita si pasa algo de esto:</p>
+        <ul class="lista">
+          <li><b>Se abre el navegador.</b> Entra con tu cuenta de ChatGPT y vuelve.</li>
+          <li><b>Windows pide permiso.</b> Acepta: es para copiar el plugin en SimHub o un componente de Microsoft.</li>
+          <li><b>Pregunta por una carpeta.</b> No ha encontrado SimHub o Assetto Corsa. Pégasela. Si no tienes Assetto Corsa, pulsa Intro.</li>
+        </ul></div>
+        <figure class="dibujo" aria-label="Ventana negra del instalador avanzando por sus seis pasos"><div class="ventana consola"><p class="barra">Spotter con IA</p><pre id="consola"></pre></div></figure>
+      </section>
+
+      <section class="hoja" data-paso="Activarlo en SimHub">
+        <div><h3>Actívalo en SimHub</h3>
+        <ol class="orden">
+          <li>Cuando pone <b>INSTALADO</b>, SimHub se abre solo. Ya puedes cerrar la ventana negra.</li>
+          <li>SimHub dirá que hay un plugin nuevo, <b>Spotter IA</b>. Actívalo y marca que salga en el menú de la izquierda.</li>
+          <li>Entra en <b>Spotter IA</b>. La primera vez tarda hasta un minuto.</li>
+          <li>Cuando oigas <b>«Prueba de radio»</b>, ya funciona.</li>
+        </ol></div>
+        <figure class="dibujo" aria-label="Menú izquierdo de SimHub con Spotter IA seleccionado"><div class="ventana simhub"><ul><li>Home</li><li>Dash Studio</li><li>Controls and events</li><li class="aqui">Spotter IA</li></ul><div><i class="bolita"></i><p>«Prueba de radio.»</p></div></div></figure>
+      </section>
+
+      <section class="hoja" data-paso="Tu primera vuelta">
+        <div><h3>Háblale</h3>
+        <ol class="orden">
+          <li>En la pestaña <b>Botones</b>, busca «Hablar con el ingeniero», pulsa <b>Asignar</b> y aprieta un botón del volante.</li>
+          <li>Entra en el juego y sal a pista. Arriba debe poner <b>Leyendo</b> y el nombre del juego.</li>
+          <li><b>Mantén el botón, espera el pitido, pregunta y suelta.</b></li>
+        </ol>
+        <p class="detalle">Prueba con «¿llego con esta gasolina?» o «el coche se me va de morro en las lentas». Contesta en unos segundos.</p></div>
+        <figure class="dibujo" aria-label="Mantén el botón, espera el pitido, pregunta y suelta"><div class="hablar"><i class="tecla-volante"></i><ol><li>Mantén</li><li>Pitido</li><li>Pregunta</li><li>Suelta</li></ol></div></figure>
+      </section>
+
+      <section class="hoja una" data-paso="Si algo falla">
+        <div><h3>Si algo falla</h3>
+        <div class="fallos">
+          <details open><summary>«Faltan archivos»</summary><p>Lo has abierto desde dentro del ZIP. Extráelo primero y abre INSTALAR.bat en la carpeta nueva.</p></details>
+          <details><summary>«Ha fallado el paso...»</summary><p>Casi siempre es la conexión. Abre INSTALAR.bat otra vez: lo que ya está hecho se lo salta. Si se repite, <a href="https://github.com/NeuroAIgency/spotter-ia/issues/new" target="_blank" rel="noopener">cuéntanoslo en GitHub</a> con una captura de toda la ventana.</p></details>
+          <details><summary>«Spotter IA» no sale en SimHub</summary><p>Mira en los ajustes de plugins de SimHub que esté activado y visible en el menú. Si no está, cierra SimHub y abre INSTALAR.bat otra vez.</p></details>
+          <details><summary>No me oye, o no lo oigo</summary><p>Pestaña Ingeniero, Sonido: elige el micrófono y la salida, y pulsa Probar.</p></details>
+          <details><summary>No contesta</summary><p>La pestaña Revisión dice qué falla: la sesión de ChatGPT, el límite de tu plan o Internet. Desde ahí también nos puedes escribir.</p></details>
+          <details><summary>Quiero quitarlo</summary><p>Los pasos están al final de INSTRUCCIONES.txt, en la carpeta que has extraído.</p></details>
+        </div></div>
+      </section>
+    </div>
+  </div>
+  <div class="guia-pie"><button id="guiaAtras" class="boton claro">Atrás</button><span id="guiaCuenta"></span><button id="guiaSigue" class="boton">Siguiente</button></div>
+</dialog>
 <script src="bola.js"></script>
 <script src="pagina.js"></script>
+<script src="guia.js"></script>
 </body>
 </html>
