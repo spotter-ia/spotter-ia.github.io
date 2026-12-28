@@ -24,7 +24,7 @@
 
 <header id="cabecera">
   <a class="marca" href="#inicio"><img src="img/logo.svg" alt="Spotter IA" width="189" height="26"></a>
-  <nav aria-label="Secciones"><a href="#spotter">Qué hace</a><a href="#rally">Rally</a><a href="#skins">Skins</a><a href="#juegos">Juegos</a><a href="#dudas">Dudas</a></nav>
+  <nav aria-label="Secciones"><a href="#spotter">Qué hace</a><a href="#rally">Rally</a><a href="#skins">Skins</a><a href="#dashboard">Dashboard</a><a href="#juegos">Juegos</a><a href="#dudas">Dudas</a></nav>
   <a class="boton chico claro discord" href="https://discord.gg/3FSNsQ8wyy" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#discord"/></svg><span>Discord</span></a>
   <a class="boton chico" data-bajar href="https://github.com/NeuroAIgency/spotter-ia/releases/latest/download/SpotterIA.zip">Descargar</a>
 </header>
@@ -52,11 +52,12 @@
 <section id="spotter" class="bloque" data-frase="spotter">
   <div class="texto">
     <h2>Ve lo que tú no ves</h2>
-    <p>Los avisos del spotter salen al instante, sin pasar por la IA. Si el coche sigue a tu lado, te lo recuerda. Y mientras habla él, el ingeniero baja la voz.</p>
+    <p>Los avisos del spotter salen al instante, sin pasar por la IA. Si el coche sigue a tu lado, te lo recuerda. Y si el ingeniero está hablando, se calla, deja que te avise y sigue por donde iba.</p>
     <p class="pista-uso">Arrastra el coche rival por la pista, o prueba una bandera.</p>
     <div class="banderas" role="group" aria-label="Banderas">
       <button data-bandera="amarilla">Amarilla</button><button data-bandera="azul">Azul</button><button data-bandera="negra">Negra</button><button data-bandera="reparar">Reparación</button>
     </div>
+    <p>Si te das un golpe, lo primero que hace es preguntarte cómo estás. Después, cómo ha quedado el coche.</p>
     <p>Además del aviso de voz, puedes tenerlo encima del juego: los bordes se iluminan por el lado del coche, y arriba sale el color de la bandera. El resto del tiempo no se ve nada.</p>
     <p class="detalle">Lo enseña SimHub, con el juego en ventana sin bordes. En realidad virtual no se ve. También te avisa si te queda gasolina para dos vueltas, si vas rápido en boxes o si te has dejado puesto el limitador.</p>
   </div>
@@ -83,7 +84,8 @@
   </ul>
 </section>
 
-<section id="estrategia" class="bloque" data-frase="estrategia">
+<section id="estrategia" class="bloque filas" data-frase="estrategia">
+  <div class="fila">
   <div class="texto">
     <h2>La estrategia, ya calculada</h2>
     <p>Sigue tu consumo y el desgaste de las gomas vuelta a vuelta. Te dice cuándo parar, cuánto cargar y en qué puesto saldrías.</p>
@@ -94,11 +96,21 @@
     <input type="range" id="litros" min="12" max="70" value="40">
     <p id="planTitulo" class="plan"></p><p id="planTexto"></p>
     <ol id="vueltas" aria-hidden="true"></ol>
-    <p class="leyenda"><i class="v-ventana"></i>Puedes parar <i class="v-parada"></i>Mejor vuelta para hacerlo</p>
+    <p class="leyenda"><span><i class="v-ventana"></i>Puedes parar</span><span><i class="v-parada"></i>Mejor vuelta para hacerlo</span></p>
+  </div>
+  </div>
+  <div class="fila giro" id="paradas">
+  <div class="texto">
+    <h3>¿Una parada o dos? Míralo dibujado</h3>
+    <p>Compara varias formas de acabar la carrera con tu ritmo, tu consumo y el desgaste de hoy: cuánto más tardarías con cada una y en qué puesto saldrías. Elige la que quieras y el ingeniero la sigue.</p>
+    <p class="detalle">Los tiempos son estimaciones, y se rehacen con cada vuelta.</p>
+  </div>
+  <figure class="demo escaparate"><picture><source media="(max-width:600px)" srcset="img/paradas-movil.webp" width="860" height="1425"><img src="img/paradas.webp" width="1440" height="1402" loading="lazy" alt="Cuatro planes de carrera dibujados como barras, con las vueltas de cada tanda, los litros de cada parada y el tiempo que cuesta cada uno"></picture><figcaption>Pantalla del programa con una carrera de ejemplo.</figcaption></figure>
   </div>
 </section>
 
-<section id="coche" class="bloque" data-frase="practica">
+<section id="coche" class="bloque filas" data-frase="practica">
+  <div class="fila">
   <div class="texto">
     <h2>Un reglaje que sabe por qué</h2>
     <p>Mide en tus vueltas si el coche se va de morro o de atrás, en cada fase y en cada tipo de curva. Los cambios los calculan reglas de ingeniería de pista: pasos pequeños, y solo lo que falla.</p>
@@ -109,6 +121,24 @@
     <table id="matriz"><thead><tr><th scope="col">Curvas</th><th scope="col">Entrada</th><th scope="col">Medio</th><th scope="col">Salida</th></tr></thead><tbody></tbody></table>
     <div id="cambios" aria-live="polite"></div>
   </div>
+  </div>
+  <div class="fila giro" id="reglajes">
+  <div class="texto">
+    <h3>Cada cambio, y lo que te dio</h3>
+    <p>Cada reglaje es una versión. Ves tu mejor vuelta con cada una, qué se tocó y cuánto has mejorado desde el principio. Los de la IA se apuntan solos en Assetto Corsa; en los demás juegos, escribes tú el cambio.</p>
+    <p><b>¿Mejor, o solo lo parece?</b> En Assetto Corsa puedes hacer una prueba a ciegas: te pone el reglaje de antes o el nuevo sin decirte cuál, y al final te enseña los tiempos.</p>
+  </div>
+  <figure class="demo escaparate"><picture><source media="(max-width:600px)" srcset="img/reglajes-movil.webp" width="860" height="1079"><img src="img/reglajes.webp" width="1440" height="929" loading="lazy" alt="Gráfica con la mejor vuelta de cada versión del reglaje, de 1:48,900 a 1:47,360, y la lista de cambios"></picture><figcaption>Pantalla del programa con versiones de ejemplo.</figcaption></figure>
+  </div>
+</section>
+
+<section id="esquema" class="bloque giro" data-frase="practica">
+  <div class="texto">
+    <h2>La curva 6 es esta</h2>
+    <p>Dibuja el circuito con tu primera vuelta limpia y pinta cada curva según cómo la haces: verde, amarillo o rojo. Pulsa una y verás cuánto pierdes ahí y por qué.</p>
+    <p>Ponle nombre y por radio la llamará así. Funciona en cualquier circuito, y también en los tramos de rally.</p>
+  </div>
+  <figure class="demo escaparate"><picture><source media="(max-width:600px)" srcset="img/esquema-movil.webp" width="860" height="1068"><img src="img/esquema.webp" width="1440" height="1285" loading="lazy" alt="Esquema de un circuito con las curvas numeradas y de colores. La curva Spoon, en rojo, está elegida: se pierden 0,22 segundos"></picture><figcaption>Pantalla del programa con vueltas de ejemplo.</figcaption></figure>
 </section>
 
 <section id="rally" class="bloque" data-frase="rally">
@@ -127,11 +157,31 @@
   </div>
 </section>
 
-<section id="skins" class="bloque" data-frase="skins">
+<section id="momentos" class="bloque giro" data-frase="spotter">
+  <div class="texto">
+    <h2>¿Qué ha pasado en ese golpe?</h2>
+    <p>La caja negra guarda siempre los últimos minutos. Si te dan o te sales, lo repasas segundo a segundo: velocidad, pedales, distancias y lo que os habéis dicho por radio.</p>
+    <p><b>Y tus mejores momentos, en vídeo.</b> Un adelantamiento doble, un récord o un podio. Usa el grabador que ya tengas: NVIDIA, AMD o el que trae Windows. Tú eliges qué graba, o que no grabe nada.</p>
+    <p class="detalle">La caja negra funciona sola, sin grabador.</p>
+  </div>
+  <figure class="demo escaparate"><picture><source media="(max-width:600px)" srcset="img/caja-movil.webp" width="860" height="1115"><img src="img/caja.webp" width="1440" height="1215" loading="lazy" alt="Caja negra de un golpe: velocidad, acelerador y freno antes y después, y lo que dijeron el spotter y el ingeniero"></picture><figcaption>Pantalla del programa con un golpe de ejemplo.</figcaption></figure>
+</section>
+
+<section id="rivales" class="bloque" data-frase="meta">
+  <div class="texto">
+    <h2>Se acuerda de tus rivales</h2>
+    <p>Guarda contra quién has corrido, con qué coche iba, cómo quedasteis y su mejor vuelta. Cuando os volvéis a encontrar, te lo recuerda en la parrilla.</p>
+    <p>En su ficha ves su ritmo, lo regular que es y cuántos duelos te ha ganado. Todo se queda en tu PC.</p>
+  </div>
+  <figure class="demo escaparate"><picture><source media="(max-width:600px)" srcset="img/rivales-movil.webp" width="860" height="978"><img src="img/rivales.webp" width="1440" height="903" loading="lazy" alt="Ficha de un rival: tres carreras juntos y sus notas de ritmo, consistencia y duelos"></picture><figcaption>Pantalla del programa con rivales de ejemplo.</figcaption></figure>
+</section>
+
+<section id="skins" class="bloque giro" data-frase="skins">
   <div class="texto">
     <h2>Tu equipo, pintado en tu coche</h2>
     <p>Pon nombre, dorsal, colores, dibujos y tus propios logos, y míralo en 3D sobre el coche que elijas. Un botón y la skin aparece en Assetto Corsa.</p>
     <p>Puedes crearla en todos tus coches de una vez, o dejar que pinte solo cada coche con el que salgas a pista.</p>
+    <p>¿Te has bajado una de Internet? Suelta el ZIP en el programa y la pone en su coche.</p>
     <p class="pista-uso">Elige uno de los diseños que ya vienen hechos.</p>
     <div class="disenos" role="group" aria-label="Diseños"></div>
     <p class="detalle">Solo para Assetto Corsa. Es de lo más nuevo: si algún coche se resiste, cuéntanoslo.</p>
@@ -139,51 +189,17 @@
   <figure class="demo escaparate"><img id="skinFoto" src="img/skin-oficial.webp" width="1280" height="622" loading="lazy" alt="Coche de carreras con el diseño Oficial de Spotter IA"><figcaption>Hecho con el editor del programa. Modelo: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, de Eric Chadwick y DGG, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>, con otra pintura.</figcaption></figure>
 </section>
 
-<section id="esquema" class="bloque ancho" data-frase="practica">
-  <div class="texto">
-    <h2>La curva 12 es esta</h2>
-    <p>Dibuja el circuito con tu primera vuelta limpia y pinta cada curva según cómo la haces: verde, amarillo o rojo. Pulsa una y verás cuánto pierdes al frenar y al salir, por qué, y tu velocidad ahí frente a la de tu mejor vuelta.</p>
-    <p>Ponle nombre y por radio la llamará así. Funciona en cualquier circuito, y también en los tramos de rally.</p>
-  </div>
-  <figure class="demo escaparate"><img src="img/esquema.webp" width="1600" height="902" loading="lazy" alt="Esquema de un circuito con las curvas numeradas y de colores. La curva Spoon, en rojo, está elegida: se pierden 0,22 segundos frenando y entrando"><figcaption>Pantalla del programa con vueltas de ejemplo.</figcaption></figure>
-</section>
-
-<section id="paradas" class="bloque ancho" data-frase="estrategia">
-  <div class="texto">
-    <h2>¿Una parada o dos? Míralo dibujado</h2>
-    <p>Compara varias formas de acabar la carrera con tu ritmo, tu consumo y el desgaste de hoy: cuánto más tardarías con cada una y en qué puesto saldrías. Elige la que quieras y el ingeniero la sigue.</p>
-    <p>Los tiempos son estimaciones, y se rehacen con cada vuelta.</p>
-  </div>
-  <figure class="demo escaparate"><img src="img/paradas.webp" width="1600" height="570" loading="lazy" alt="Cinco planes de carrera dibujados como barras, con las vueltas de cada tanda, los litros de cada parada y el tiempo que cuesta cada uno"><figcaption>Pantalla del programa con una carrera de ejemplo.</figcaption></figure>
-</section>
-
-<section id="rivales" class="bloque ancho" data-frase="meta">
-  <div class="texto">
-    <h2>Se acuerda de tus rivales</h2>
-    <p>Guarda contra quién has corrido, con qué coche iba, cómo quedasteis y su mejor vuelta. Cuando os volvéis a encontrar, te lo recuerda en la parrilla.</p>
-    <p>En su ficha ves su ritmo, lo regular que es y cuántos duelos te ha ganado. Todo se queda en tu PC.</p>
-  </div>
-  <figure class="demo escaparate"><img src="img/rivales.webp" width="1600" height="653" loading="lazy" alt="Ficha de un rival: tres carreras juntos, notas de ritmo, consistencia y duelos, y la tabla de cada carrera"><figcaption>Pantalla del programa con rivales de ejemplo.</figcaption></figure>
-</section>
-
-<section id="reglajes" class="bloque ancho" data-frase="practica">
-  <div class="texto">
-    <h2>Cada cambio, y lo que te dio</h2>
-    <p>Cada reglaje es una versión. Ves tu mejor vuelta con cada una, qué se tocó, cómo lo notaste y cuánto has mejorado desde el principio.</p>
-    <p>Los de la IA se apuntan solos en Assetto Corsa. En los demás juegos, escribes tú el cambio y él mide si vas más rápido.</p>
-    <p><b>¿Mejor, o solo lo parece?</b> En Assetto Corsa puedes hacer una prueba a ciegas: te pone el reglaje de antes o el nuevo sin decirte cuál, y al final te enseña los tiempos.</p>
-  </div>
-  <figure class="demo escaparate"><img src="img/reglajes.webp" width="1600" height="1146" loading="lazy" alt="Gráfica con la mejor vuelta de cada versión del reglaje, de 1:48,900 a 1:47,360"><figcaption>Pantalla del programa con versiones de ejemplo.</figcaption></figure>
-</section>
-
 <section id="dashboard" class="bloque" data-frase="simhub">
   <div class="texto">
-    <h2>Un dashboard para tu volante</h2>
-    <p>Carrera, coche, rivales, mapa, rally y una página para hablar con tu ingeniero tocando la pantalla. Abajo, siempre, lo último que te ha dicho.</p>
-    <p>Con tus dos colores y las páginas que quieras. Mientras no hay juego, enseña tu dorsal y tu nombre sobre un fondo en movimiento: hay 16 letras, cinco estilos y siete fondos.</p>
-    <p>Lo ves antes de ponerlo y un botón lo deja en SimHub. Sirve para la pantalla del volante, una tableta o el móvil.</p>
+    <h2>Un dashboard con tu dorsal</h2>
+    <p>Mientras no hay juego, tu número gira en 3D sobre un fondo con tus colores. Hay 34 letras, 12 estilos, 20 texturas y 17 fondos para que no se parezca a ningún otro.</p>
+    <p>Al salir a pista cambia solo: carrera, coche, rivales, mapa, rally y una página para hablar con tu ingeniero tocando la pantalla.</p>
+    <p class="pista-uso">Elige una pantalla.</p>
+    <div class="pantallas" role="group" aria-label="Pantallas de espera"></div>
+    <div class="pantallas" role="group" aria-label="Pantallas de carrera"></div>
+    <p class="detalle">Un botón lo deja en SimHub. Sirve para la pantalla del volante, una tableta o el móvil.</p>
   </div>
-  <figure class="demo escaparate"><img src="img/dashboard.webp" width="1600" height="1461" loading="lazy" alt="Seis pantallas del dashboard: cuatro de espera, cada una con otra letra, otro color y otro fondo, la de carrera y la del ingeniero"><figcaption>Con datos de ejemplo.</figcaption></figure>
+  <figure class="demo escaparate"><div class="aparato"><img id="tableroFoto" src="img/dash-tunel.webp" width="800" height="480" loading="lazy" alt="Pantalla de espera del dashboard con un dorsal en 3D"><video id="tableroVideo" muted loop playsinline preload="none" width="800" height="480" aria-hidden="true" hidden></video></div><figcaption>Sacado del programa, con datos de ejemplo.</figcaption></figure>
 </section>
 
 <section id="meta" class="bloque ancho" data-frase="meta">
@@ -191,8 +207,7 @@
     <h2>Cruzas la meta y te cuenta la carrera</h2>
     <p>Qué ha ido bien, qué te ha costado más y en qué trabajar. Todas tus sesiones quedan guardadas vuelta a vuelta, y las puedes sacar a Excel.</p>
     <p><b>Y se acuerda de cada circuito.</b> Guarda en qué curvas pierdes con cada coche y por qué. Si vuelves dos semanas después, te lo dice: «La curva 1 ya la tienes. Ahora se te va en la 8: pasas 6 por hora más lento». En rally, igual, por kilómetros.</p>
-    <p><b>Y si haces un adelantamiento doble, te lo guarda en vídeo.</b> Usa el grabador que ya tengas (NVIDIA, AMD o el que trae Windows) y tú eliges en qué momentos. Es opcional.</p>
-    <p>No hay que esperar a la meta para verte: con cada vuelta se actualizan tus tiempos y tus notas de ritmo, consistencia, frenada y neumáticos, y con cada duelo, las de defensa y adelantamientos. Si le faltan datos, lo dice.</p>
+    <p>Tus tiempos y tus notas se actualizan con cada vuelta y con cada duelo, sin esperar a la meta. Si le faltan datos, lo dice.</p>
   </div>
   <div class="demo panel dos"><div id="radar"></div><div id="tiempos"></div><p class="leyenda">Sesión de ejemplo</p></div>
 </section>
@@ -200,7 +215,7 @@
 <section id="simhub" class="bloque ancho" data-frase="simhub">
   <div class="texto">
     <h2>Encaja en tu SimHub</h2>
-    <p>Se abre con él, en su propio menú. Asigna 26 acciones a los botones y ruletas del volante, y pon sus datos en tus paneles: en Dash Studio salen 46 piezas ya hechas que mueves y coloreas como cualquier otra.</p>
+    <p>Se abre con él, en su propio menú. Asigna 28 acciones a los botones y ruletas del volante, y pon sus datos en tus paneles: en Dash Studio salen 46 piezas ya hechas que mueves y coloreas como cualquier otra.</p>
   </div>
   <div class="piezas" aria-hidden="true">
     <div class="pieza"><small>Vuelta de parada</small><b data-cuenta="12">12</b></div>
@@ -218,13 +233,13 @@
 <section id="juegos" class="bloque ancho" data-frase="puesto">
   <div class="texto"><h2>Qué hace en cada juego</h2><p>El spotter, el ingeniero, la estrategia y tu historial funcionan en estos cinco. Esto es lo que cambia, según lo que deje hacer cada uno.</p></div>
   <div class="tabla"><table>
-    <thead><tr><th scope="col">Juego</th><th scope="col">Poner la parada</th><th scope="col">Poner el reglaje</th><th scope="col">Informar de daños</th></tr></thead>
+    <thead><tr><th scope="col">Juego</th><th scope="col">Poner la parada</th><th scope="col">Poner el reglaje</th><th scope="col">Informar de daños</th><th scope="col">Skins y prueba a ciegas</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Assetto Corsa</th><td class="si">Lo hace él</td><td class="si">Lo hace él</td><td class="si">Sí</td></tr>
-      <tr><th scope="row">iRacing</th><td class="si">Lo hace él</td><td>Te dice qué tocar</td><td class="no">El juego no lo da</td></tr>
-      <tr><th scope="row">Le Mans Ultimate</th><td class="si">Lo hace él</td><td>Te dice qué tocar</td><td class="no">Es probable que no</td></tr>
-      <tr><th scope="row">Automobilista 2</th><td>Te la dice</td><td>Te dice qué tocar</td><td class="si">Sí</td></tr>
-      <tr><th scope="row">RaceRoom</th><td>Te la dice</td><td>Te dice qué tocar</td><td class="si">Sí</td></tr>
+      <tr><th scope="row">Assetto Corsa</th><td data-que="Poner la parada" class="si">Lo hace él</td><td data-que="Poner el reglaje" class="si">Lo hace él</td><td data-que="Informar de daños" class="si">Sí</td><td data-que="Skins y prueba a ciegas" class="si">Sí</td></tr>
+      <tr><th scope="row">iRacing</th><td data-que="Poner la parada" class="si">Lo hace él</td><td data-que="Poner el reglaje">Te dice qué tocar</td><td data-que="Informar de daños" class="no">El juego no lo da</td><td data-que="Skins y prueba a ciegas" class="no">No</td></tr>
+      <tr><th scope="row">Le Mans Ultimate</th><td data-que="Poner la parada" class="si">Lo hace él</td><td data-que="Poner el reglaje">Te dice qué tocar</td><td data-que="Informar de daños" class="no">Es probable que no</td><td data-que="Skins y prueba a ciegas" class="no">No</td></tr>
+      <tr><th scope="row">Automobilista 2</th><td data-que="Poner la parada">Te la dice</td><td data-que="Poner el reglaje">Te dice qué tocar</td><td data-que="Informar de daños" class="si">Sí</td><td data-que="Skins y prueba a ciegas" class="no">No</td></tr>
+      <tr><th scope="row">RaceRoom</th><td data-que="Poner la parada">Te la dice</td><td data-que="Poner el reglaje">Te dice qué tocar</td><td data-que="Informar de daños" class="si">Sí</td><td data-que="Skins y prueba a ciegas" class="no">No</td></tr>
     </tbody></table></div>
   <p class="detalle">En Assetto Corsa hace falta Custom Shaders Patch para que ponga la parada y el reglaje. ¿Corres rally? <a href="#rally">Mira qué hace en los tramos</a>.</p>
 </section>
@@ -262,7 +277,7 @@
   <p>Proyecto independiente, sin relación con SimHub, OpenAI ni los estudios de los juegos. Sus nombres son marcas de sus dueños.</p>
 </footer>
 
-<div id="radio" hidden><canvas id="bolaChica" aria-hidden="true"></canvas><p id="subtituloChico" class="subtitulo"></p><button id="escuchar" class="boton chico claro">Escuchar</button></div>
+<div id="radio" hidden><canvas id="bolaChica" aria-hidden="true"></canvas><p id="subtituloChico" class="subtitulo"></p><button id="escuchar" class="boton chico claro">Escuchar</button><button id="quitarRadio" class="cerrar" aria-label="Quitar la radio"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
 <div id="ladoIzq" class="lado" aria-hidden="true"></div><div id="ladoDer" class="lado" aria-hidden="true"></div><div id="marco" aria-hidden="true"></div>
 <dialog id="guia" aria-labelledby="guiaTitulo">
   <div class="guia-cabeza"><p id="guiaEstado" role="status">Instalar Spotter IA</p><button id="guiaCerrar" class="cerrar" aria-label="Cerrar la guía">Cerrar</button></div>

@@ -23,7 +23,7 @@ function trocear(texto, dura) {
 async function decir(id, {pregunta, bola, donde, boton} = {}) {
   const mio = ++turno, v = (await voces)[id]; if (!v || mio !== turno) return; sonido.pause(); todos(".sonando").forEach(b => b.classList.remove("sonando")); boton?.classList.add("sonando");
   const otra = bola === grande ? chica : grande; otra.estado("lista"); if (bola === grande) { $("inicio").classList.add("charla"); $("radio").classList.remove("habla"); }
-  else { $("radio").hidden = false; $("radio").classList.add("habla"); $("inicio").classList.remove("charla"); } $("escuchar").textContent = bola === chica ? "Parar" : "Escuchar";
+  else { $("radio").classList.remove("fuera"); $("radio").hidden = false; $("radio").classList.add("habla"); $("inicio").classList.remove("charla"); } $("escuchar").textContent = bola === chica ? "Parar" : "Escuchar";
   sonido.src = `audio/${id}.m4a`; sonido.preload = "auto"; sonido.load();
   if (pregunta) {
     bola.estado("escuchando"); donde.textContent = `«${pregunta}»`; animar(donde, [{opacity: 0}, {opacity: 1}], 250); await espera(1500); if (mio !== turno) return;
@@ -56,6 +56,7 @@ todos(".personajes [data-di]").forEach(b => b.onclick = () => b.classList.contai
 let tramo = "gasolina";
 function frase() { if ($("radio").classList.contains("habla") || !voces_?.[tramo]) return; const t = voces_[tramo].texto, s = $("subtituloChico"); if (s.textContent === t) return; s.textContent = t; animar(s, [{opacity: 0, transform: "translateY(8px)"}, {opacity: 1, transform: "none"}], 280); }
 $("escuchar").onclick = () => $("radio").classList.contains("habla") ? callar() : decir(tramo, {bola: chica, donde: $("subtituloChico")});
+$("quitarRadio").onclick = () => { callar(); $("radio").classList.add("fuera"); };
 const mirando = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; tramo = e.target.dataset.frase; frase(); }), {rootMargin: "-45% 0px -50% 0px"});
 todos("section[data-frase]").forEach(s => mirando.observe(s));
 
@@ -154,7 +155,7 @@ fetch("reglajes.json").then(r => r.json()).then(R => {
   const coche = svg("circle", {r: 9, fill: "#ffb000", stroke: "#0d0f17", "stroke-width": 4}); s.append(coche); $("tramoMapa").append(s); hecho.setAttribute("stroke-dasharray", n);
   function poner(k) {
     const km = LARGO * k, p = base.getPointAtLength(n * k), i = Math.max(1, DIF.findIndex(d => d[0] >= km)), [a, b] = [DIF[i - 1], DIF[i]], d = a[1] + (b[1] - a[1]) * (km - a[0]) / (b[0] - a[0]), e = $("tramoDif");
-    hecho.setAttribute("stroke-dashoffset", n * (1 - k)); coche.setAttribute("cx", p.x); coche.setAttribute("cy", p.y); $("tramoKm").textContent = coma(km); e.textContent = k ? (d < 0 ? "−" : "+") + coma(Math.abs(d)) + " s" : "–"; e.className = k ? d < 0 ? "gana" : "pierde" : "";
+    hecho.setAttribute("stroke-dashoffset", n * (1 - k)); coche.setAttribute("cx", p.x); coche.setAttribute("cy", p.y); $("tramoKm").textContent = coma(km); const nada = Math.abs(d) < .05; e.textContent = !k ? "–" : nada ? "0,0 s" : (d < 0 ? "−" : "+") + coma(Math.abs(d)) + " s"; e.className = !k || nada ? "" : d < 0 ? "gana" : "pierde";
     const t = `«${DICE.filter(x => x[0] <= km + .001).at(-1)[1]}»`, q = $("tramoDice"); if (q.textContent !== t) { q.textContent = t; animar(q, [{opacity: 0, transform: "translateY(6px)"}, {opacity: 1, transform: "none"}], 260); }
     $("tramoMando").setAttribute("aria-valuetext", `Kilómetro ${coma(km)}`);
   }
@@ -169,6 +170,14 @@ fetch("reglajes.json").then(r => r.json()).then(R => {
   L.forEach(([n, a, b], i) => { const x = crea("button"), c = crea("i"); x.type = "button"; c.style.cssText = `--a:${a};--b:${b}`; x.append(c, n); x.setAttribute("aria-pressed", String(!i));
     x.onclick = async () => { todos("button", caja).forEach(o => o.setAttribute("aria-pressed", String(o === x))); const nueva = new Image(); nueva.src = ruta(n); try { await nueva.decode(); } catch { return; } if (x.getAttribute("aria-pressed") !== "true") return; foto.src = nueva.src; foto.alt = `Coche de carreras con el diseño ${n} de Spotter IA`; animar(foto, [{opacity: .25}, {opacity: 1}], 320); };
     caja.append(x); });
+})();
+
+/* ---------- dashboard: las pantallas de espera se mueven; las de carrera son fotos ---------- */
+(function pantallas() {
+  const L = [["Túnel", "tunel", "Pantalla de espera con un dorsal cromado que gira en un túnel de luces", 1], ["Chispas", "chispas", "Pantalla de espera con un dorsal de carbono dando volteretas entre chispas", 1], ["Hipervelocidad", "hiper", "Pantalla de espera con cada cifra del dorsal moviéndose como una ola", 1], ["Pista de noche", "noche", "Pantalla de espera con un dorsal en llamas sobre una pista de noche", 1], ["Neón", "neon", "Pantalla de espera con el dorsal en tubos de neón", 1], ["Carrera", "carrera", "Página de carrera: marcha, velocidad, tiempos, gasolina y distancias"], ["Mapa", "mapa", "Página del mapa del circuito con los coches"], ["Ingeniero", "ingeniero", "Página del ingeniero, con botones para preguntarle tocando la pantalla"]], cajas = todos(".pantallas"), foto = $("tableroFoto"), video = $("tableroVideo"); let cual = 0, visible = false;
+  function mover() { const [, n, , v] = L[cual]; if (!v || calma.matches) { video.pause(); video.hidden = true; return; } if (!visible) return video.pause(); if (video.dataset.n !== n) { video.hidden = true; video.dataset.n = n; video.src = `img/dash-${n}.mp4`; } video.play().then(() => { if (video.dataset.n === n && L[cual][1] === n) video.hidden = false; }).catch(() => {}); }
+  L.forEach(([n, a, alt, v], i) => { const b = crea("button", n); b.type = "button"; b.setAttribute("aria-pressed", String(!i)); b.onclick = () => { cual = i; cajas.forEach(c => todos("button", c).forEach(o => o.setAttribute("aria-pressed", String(o === b)))); video.pause(); video.hidden = true; foto.src = `img/dash-${a}.webp`; foto.alt = alt; animar(foto, [{opacity: .3}, {opacity: 1}], 280); mover(); }; cajas[v ? 0 : 1].append(b); });
+  new IntersectionObserver(e => { visible = e.at(-1).isIntersecting; mover(); }, {threshold: .3}).observe(foto.parentElement);
 })();
 
 /* ---------- meta: radar y vueltas ---------- */
