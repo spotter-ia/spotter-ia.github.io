@@ -50,7 +50,7 @@ todos(".preguntas [data-di]").forEach(b => b.onclick = () => {
   if (b.classList.contains("sonando")) return callar();
   if (movil() && scrollY > innerHeight * .2) scrollTo({top: 0}); decir(b.dataset.di, {pregunta: b.textContent, bola: grande, donde: $("subtituloGrande"), boton: b});
 });
-todos(".personajes [data-di]").forEach(b => b.onclick = () => b.classList.contains("sonando") ? callar() : decir(b.dataset.di, {bola: chica, donde: $("subtituloChico"), boton: b}));
+todos(".personajes [data-di], .oir [data-di]").forEach(b => b.onclick = () => b.classList.contains("sonando") ? callar() : decir(b.dataset.di, {bola: chica, donde: $("subtituloChico"), boton: b}));
 
 /* La radio de abajo dice lo que diría él en el tramo que estás leyendo. */
 let tramo = "gasolina";

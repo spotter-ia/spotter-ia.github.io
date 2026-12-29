@@ -77,7 +77,7 @@
     <button data-di="ramiro"><b>Ramiro</b><span>El jefe del equipo. Sarcástico, exigente y pendiente del dinero.</span></button>
   </div>
   <ul class="notas">
-    <li>16 voces de serie. También puede hablar con la tuya: lees un texto de medio minuto y la copia en tu PC.</li>
+    <li>24 voces de serie. También puede hablar con la tuya: lees un texto de medio minuto y la copia en tu PC.</li>
     <li>Comenta adelantamientos, golpes y paradas por su cuenta. Tú decides cuánto: nada, poco, normal o mucho.</li>
     <li>Se acuerda de lo que le cuentas, de tus récords y de cada curva que se te resiste, y lo usa la próxima vez.</li>
     <li>Habla y entiende seis idiomas: español, inglés, portugués, francés, italiano y alemán. Se cambia arriba, junto al volumen.</li>
@@ -141,19 +141,32 @@
   <figure class="demo escaparate"><picture><source media="(max-width:600px)" srcset="img/esquema-movil.webp" width="860" height="1068"><img src="img/esquema.webp" width="1440" height="1285" loading="lazy" alt="Esquema de un circuito con las curvas numeradas y de colores. La curva Spoon, en rojo, está elegida: se pierden 0,22 segundos"></picture><figcaption>Pantalla del programa con vueltas de ejemplo.</figcaption></figure>
 </section>
 
-<section id="rally" class="bloque" data-frase="rally">
+<section id="rally" class="bloque filas" data-frase="rally">
+  <div class="fila">
   <div class="texto">
     <h2>En rally, de la salida a la meta</h2>
     <p>Detecta el tramo solo. Te dice cuántos kilómetros llevas, cuánto le sacas a tu mejor pasada y en qué kilómetro se te va el tiempo.</p>
     <p>Funciona con EA WRC, Dirt Rally y Dirt Rally 2.0, Dirt 4, WRC Generations, Richard Burns Rally y gRally.</p>
     <p class="pista-uso">Arrastra el mando para recorrer el tramo.</p>
-    <p class="detalle">No canta las notas del copiloto: eso lo sigue haciendo tu juego.</p>
   </div>
   <div class="demo panel">
     <div class="tramo-datos"><p><small>Kilómetro</small><b id="tramoKm">0,0</b><span>de 12,8</span></p><p><small>Tu mejor pasada</small><b id="tramoDif">–</b></p></div>
     <div id="tramoMapa"></div>
     <input type="range" id="tramoMando" min="0" max="1000" value="0" aria-label="Posición en el tramo">
     <p id="tramoDice" aria-live="polite"></p>
+  </div>
+  </div>
+  <div class="fila giro" id="copiloto">
+  <div class="texto">
+    <h3>Un copiloto que canta tus notas y se asusta contigo</h3>
+    <p>Haz un tramo una vez y, desde la siguiente, te lo canta. Las notas salen de tu propia pasada, y puedes corregirlas una a una.</p>
+    <p>Eliges su voz, la velocidad, el tono, con cuánta antelación avisa y qué palabras usa. También puede ser la voz de tu amigo.</p>
+    <p>Si saltas, casi trompeas o revientas el motor, se ríe, suspira o suelta una de humor negro. Tú decides cuánto.</p>
+    <p class="pista-uso">Óyelo.</p>
+    <div class="oir" role="group" aria-label="Oír al copiloto"><button data-di="copiloto">Las notas</button><button data-di="reaccion">Un susto</button><button data-di="averia">El motor roto</button></div>
+    <p class="detalle">Necesita que el juego diga por dónde vas. Lo que no se ve en tu pasada, como una roca, lo añades tú.</p>
+  </div>
+  <figure class="demo escaparate"><picture><source media="(max-width:600px)" srcset="img/copiloto-movil.webp" width="860" height="1435"><img src="img/copiloto.webp" width="1440" height="1207" loading="lazy" alt="Las notas de un tramo, con el kilómetro de cada una. Dos están corregidas a mano"></picture><figcaption>Pantalla del programa con un tramo de ejemplo.</figcaption></figure>
   </div>
 </section>
 
