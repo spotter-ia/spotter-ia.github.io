@@ -151,7 +151,7 @@
   <div class="texto">
     <h2>Un reglaje que sabe por qué</h2>
     <p>Mide en tus vueltas si el coche se va de morro o de atrás, en cada fase y en cada tipo de curva. Los cambios los calculan reglas de ingeniería de pista: pasos pequeños, y solo lo que falla.</p>
-    <p>En Assetto Corsa puede ponerlos él. En práctica, además, te corrige al salir de cada curva.</p>
+    <p>En Assetto Corsa y Le Mans Ultimate puede ponerlos él; en Competizione te lo deja guardado para cargarlo, y en los demás juegos te dice qué tocar. En práctica, además, te corrige al salir de cada curva.</p>
     <p class="pista-uso">Pulsa una casilla para decirle qué notas.</p>
   </div>
   <div class="demo panel">
@@ -204,12 +204,15 @@
   </div>
   <div class="fila giro" id="copiloto">
   <div class="texto">
-    <h3>Un copiloto que canta tus notas y se asusta contigo</h3>
+    <h3>Un copiloto que canta tus notas y habla contigo</h3>
     <p>Haz un tramo una vez y, desde la siguiente, te lo canta. Las notas salen de tu propia pasada. También puedes dictárselas: recorres el tramo despacio, dices «derecha 3, cierra» y la apunta en ese punto, con su símbolo.</p>
-    <p>Eliges su voz, la velocidad, con cuánta antelación avisa y qué palabras usa. Puede sonar a rally de los 80, y hasta equivocarse alguna vez y corregirse a tiempo.</p>
+    <p><b>En el tramo, el botón de hablar te pone con él.</b> Le preguntas cómo vais y contesta entre nota y nota. Si llega una curva, se calla y la canta. El ingeniero espera en la asistencia.</p>
+    <p>Marcos y Elena suenan a persona. Tienes ocho personajes, o escribes el tuyo, y decides cuánto bromea, cuánto te exige y cuánto habla.</p>
+    <p>Calcula cuándo vas a llegar a cada curva y avisa antes si hay que frenar fuerte. ¿Un golpe? Se calla y, en cuanto vuelves a rodar, te canta la siguiente.</p>
+    <p>También eliges qué palabras usa. Puede sonar a rally de los 80, y hasta equivocarse alguna vez y corregirse a tiempo.</p>
     <p>Si caes torcido de un salto, casi trompeas o revientas el motor, se asusta, suspira o suelta una de humor negro. Si enlazas diez curvas perfectas, también te lo dice. Tú decides cuánto habla.</p>
     <p class="pista-uso">Óyelo.</p>
-    <div class="oir" role="group" aria-label="Oír al copiloto"><button data-di="copiloto">Las notas</button><button data-di="salida">La salida</button><button data-di="fallo">Se equivoca</button><button data-di="reaccion">Un susto</button><button data-di="averia">El motor roto</button></div>
+    <div class="oir" role="group" aria-label="Oír al copiloto"><button data-di="copi_marcos">Marcos</button><button data-di="copi_elena">Elena</button><button data-di="copiloto">La voz normal</button><button data-di="salida">La salida</button><button data-di="fallo">Se equivoca</button><button data-di="reaccion">Un susto</button><button data-di="averia">El motor roto</button></div>
     <p class="detalle">Necesita que el juego diga por dónde vas. Lo que no se ve en tu pasada, como una roca, lo añades tú. La cuenta atrás va con el semáforo en Richard Burns Rally y gRally; en los demás, se la pides.</p>
   </div>
   <figure class="demo escaparate"><picture><source media="(max-width:600px)" srcset="img/copiloto-movil.webp" width="860" height="1543"><img src="img/copiloto.webp" width="1440" height="1299" loading="lazy" alt="Las notas de un tramo, con el kilómetro y el símbolo de cada una. Dos están dictadas por el piloto"></picture><figcaption>Pantalla del programa con un tramo de ejemplo.</figcaption></figure>
@@ -260,10 +263,11 @@
     <p>Pon nombre, dorsal, colores, dibujos y tus propios logos, y míralo en 3D sobre el coche que elijas. Un botón y la skin aparece en Assetto Corsa.</p>
     <p>Con la simetría solo pintas un lado: el otro se hace solo, y los números y los textos se leen bien en los dos.</p>
     <p>Puedes crearla en todos tus coches de una vez, o dejar que pinte solo cada coche con el que salgas a pista.</p>
+    <p>Tus fotos y logos se quedan guardados para todos tus coches. Y todo lo que lleva puesto sale en una lista: lo ordenas, lo escondes o lo fijas.</p>
     <p>¿Te has bajado una de Internet? Suelta el ZIP en el programa y la pone en su coche.</p>
     <p class="pista-uso">Elige uno de los diseños que ya vienen hechos.</p>
     <div class="disenos" role="group" aria-label="Diseños"></div>
-    <p class="detalle">El 3D es solo para Assetto Corsa. Para Assetto Corsa Rally, <a href="#acrally">mira cómo se pintan</a>.</p>
+    <p class="detalle">El 3D es solo para Assetto Corsa. En Le Mans Ultimate y Assetto Corsa Rally se pinta sobre la plantilla del juego: <a href="#acrally">mira cómo</a>.</p>
   </div>
   <figure class="demo escaparate"><img id="skinFoto" src="img/skin-oficial.webp" width="1280" height="622" loading="lazy" alt="Coche de carreras con el diseño Oficial de Spotter IA"><figcaption>Hecho con el editor del programa. Modelo: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, de Eric Chadwick y DGG, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a>, con otra pintura.</figcaption></figure>
 </section>
@@ -271,7 +275,7 @@
 <section id="dashboard" class="bloque" data-frase="simhub">
   <div class="texto">
     <h2>Un dashboard con tu dorsal</h2>
-    <p>Mientras no hay juego, tu número y tu nombre giran en 3D sobre un fondo con tus colores. Cada uno con su letra, su estilo, su textura, su grosor y su material. Hay 34 letras, 12 estilos, 32 texturas y 24 fondos, y también puedes poner una imagen tuya.</p>
+    <p>Mientras no hay juego, tu número y tu nombre giran en 3D sobre un fondo con tus colores. Cada uno con su letra, su estilo, su textura, su grosor y su material. Hay 35 letras, 13 estilos, 32 texturas y 25 fondos, y también puedes poner una imagen tuya.</p>
     <p>Al salir a pista cambia solo. Trae seis páginas hechas, y puedes montar las tuyas arrastrando 110 widgets: tiempos, gomas, rivales, mapa, paradas, botones para hablar con el ingeniero. Cada página puede llevar su propio fondo y sus colores.</p>
     <p>Cuando toca subir marcha, parpadea lo que elijas: una barra, los bordes o la pantalla entera.</p>
     <p class="pista-uso">Elige una pantalla.</p>
@@ -280,7 +284,7 @@
     <p><b>Pruébalo sin abrir un juego.</b> Un coche inventado da vueltas y todo se mueve: sube tú las revoluciones, cambia de marcha o simula un golpe, una bandera o un pinchazo.</p>
     <p class="detalle">Un botón lo deja en SimHub. Sirve para la pantalla del volante, una tableta o el móvil.</p>
   </div>
-  <figure class="demo escaparate"><div class="aparato"><img id="tableroFoto" src="img/dash-ocaso.webp" width="800" height="480" loading="lazy" alt="Pantalla de espera del dashboard con el dorsal y el nombre en 3D"><video id="tableroVideo" muted loop playsinline preload="none" width="800" height="480" aria-hidden="true" hidden></video></div><figcaption>Sacado del programa, con datos de ejemplo.</figcaption></figure>
+  <figure class="demo escaparate"><div class="aparato"><img id="tableroFoto" src="img/dash-estelas.webp" width="800" height="480" loading="lazy" alt="Pantalla de espera con el dorsal encendido en verde, el nombre en rosa y líneas de luz que cruzan por detrás"><video id="tableroVideo" muted loop playsinline preload="none" width="800" height="480" aria-hidden="true" hidden></video></div><figcaption>Sacado del programa, con datos de ejemplo.</figcaption></figure>
 </section>
 
 <section id="meta" class="bloque ancho" data-frase="meta">
@@ -312,17 +316,18 @@
 </section>
 
 <section id="juegos" class="bloque ancho" data-frase="puesto">
-  <div class="texto"><h2>Qué hace en cada juego</h2><p>El spotter, el ingeniero, la estrategia y tu historial funcionan en estos cinco. Esto es lo que cambia, según lo que deje hacer cada uno.</p></div>
+  <div class="texto"><h2>Qué hace en cada juego</h2><p>El spotter, el ingeniero, la estrategia y tu historial funcionan en estos seis. Esto es lo que cambia, según lo que deje hacer cada uno.</p></div>
   <div class="tabla"><table>
     <thead><tr><th scope="col">Juego</th><th scope="col">Poner la parada</th><th scope="col">Poner el reglaje</th><th scope="col">Informar de daños</th><th scope="col">Skins y prueba a ciegas</th></tr></thead>
     <tbody>
       <tr><th scope="row">Assetto Corsa</th><td data-que="Poner la parada" class="si">Lo hace él</td><td data-que="Poner el reglaje" class="si">Lo hace él</td><td data-que="Informar de daños" class="si">Sí</td><td data-que="Skins y prueba a ciegas" class="si">Sí</td></tr>
       <tr><th scope="row">iRacing</th><td data-que="Poner la parada" class="si">Lo hace él</td><td data-que="Poner el reglaje">Te dice qué tocar</td><td data-que="Informar de daños" class="no">El juego no lo da</td><td data-que="Skins y prueba a ciegas" class="no">No</td></tr>
-      <tr><th scope="row">Le Mans Ultimate</th><td data-que="Poner la parada" class="si">Lo hace él</td><td data-que="Poner el reglaje">Te dice qué tocar</td><td data-que="Informar de daños" class="no">Es probable que no</td><td data-que="Skins y prueba a ciegas" class="no">No</td></tr>
+      <tr><th scope="row">Le Mans Ultimate</th><td data-que="Poner la parada" class="si">Lo hace él</td><td data-que="Poner el reglaje" class="si">Lo hace él</td><td data-que="Informar de daños" class="si">Sí</td><td data-que="Skins y prueba a ciegas" class="si">Skins, sí</td></tr>
+      <tr><th scope="row">Assetto Corsa Competizione</th><td data-que="Poner la parada">Te la dice</td><td data-que="Poner el reglaje" class="si">Te lo deja guardado</td><td data-que="Informar de daños" class="no">Aún no</td><td data-que="Skins y prueba a ciegas" class="no">No</td></tr>
       <tr><th scope="row">Automobilista 2</th><td data-que="Poner la parada">Te la dice</td><td data-que="Poner el reglaje">Te dice qué tocar</td><td data-que="Informar de daños" class="si">Sí</td><td data-que="Skins y prueba a ciegas" class="no">No</td></tr>
       <tr><th scope="row">RaceRoom</th><td data-que="Poner la parada">Te la dice</td><td data-que="Poner el reglaje">Te dice qué tocar</td><td data-que="Informar de daños" class="si">Sí</td><td data-que="Skins y prueba a ciegas" class="no">No</td></tr>
     </tbody></table></div>
-  <p class="detalle">En Assetto Corsa hace falta Custom Shaders Patch para que ponga la parada y el reglaje. ¿Corres rally? <a href="#rally">Mira qué hace en los tramos</a>.</p>
+  <p class="detalle">En Assetto Corsa hace falta Custom Shaders Patch para que ponga la parada y el reglaje. En Competizione, el reglaje te lo deja guardado y lo cargas tú. En cualquier otro juego te dice qué tocar. ¿Corres rally? <a href="#rally">Mira qué hace en los tramos</a>.</p>
 </section>
 
 <section id="dudas" class="bloque ancho" data-frase="instalar">
