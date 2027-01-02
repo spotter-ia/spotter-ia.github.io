@@ -169,3 +169,4 @@ footer{background:var(--asfalto);padding:40px var(--margen) 120px;color:var(--br
 .parejas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:44px clamp(32px,5vw,72px);align-items:start}
 .ancha{display:grid;gap:clamp(22px,3vw,36px)}.ancha .texto{max-width:46em}
 .ancha{margin-top:clamp(56px,8vw,110px)}.ancha+.fila{margin-top:clamp(56px,8vw,110px)}
+.disenos{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,2vw,24px)}.disenos img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--linea)}@media(max-width:700px){.disenos{grid-template-columns:1fr}}
